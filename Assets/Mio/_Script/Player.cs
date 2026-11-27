@@ -8,7 +8,6 @@ public class Player : MonoBehaviour
 {
     [Header("Movimiento y Cámara")]
     public float moveSpeed = 6f;
-    public float sprintSpeed = 10f;
     public float mouseSensitivity = 2f;
     public Transform cameraTransform;
     public float interactRange = 3f;
@@ -21,7 +20,6 @@ public class Player : MonoBehaviour
     public AudioSource footstepSource;
     public AudioClip[] footstepClips;
     public float stepInterval = 0.5f;
-    public float sprintStepInterval = 0.3f;
 
     [Header("Recolección de Objetos")]
     public AudioSource pickupSource;
@@ -41,7 +39,6 @@ public class Player : MonoBehaviour
     public GameObject gameOverUI;
 
     public bool IsDead { get; private set; }
-    public bool IsSprinting { get; private set; }
 
     private CharacterController controller;
     private AudioSource sfxSource;
@@ -206,23 +203,16 @@ public class Player : MonoBehaviour
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
 
-        bool hasInput = Mathf.Abs(moveX) > 0.1f || Mathf.Abs(moveZ) > 0.1f;
-        bool wantsSprint = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-        IsSprinting = controller.isGrounded && hasInput && wantsSprint;
-
-        float currentSpeed = IsSprinting ? sprintSpeed : moveSpeed;
-
         Vector3 moveDirection = transform.right * moveX + transform.forward * moveZ;
         moveDirection.y = -9.81f;
 
-        controller.Move(moveDirection * currentSpeed * Time.deltaTime);
+        controller.Move(moveDirection * moveSpeed * Time.deltaTime);
 
+        bool hasInput = Mathf.Abs(moveX) > 0.1f || Mathf.Abs(moveZ) > 0.1f;
         bool isMovingOnGround = controller.isGrounded && hasInput;
 
         if (isMovingOnGround)
         {
-            float activeInterval = IsSprinting ? sprintStepInterval : stepInterval;
-
             if (!footstepSource.isPlaying)
             {
                 PlayNextFootstepLoop();
@@ -231,7 +221,7 @@ public class Player : MonoBehaviour
             else
             {
                 stepTimer += Time.deltaTime;
-                if (stepTimer >= activeInterval)
+                if (stepTimer >= stepInterval)
                 {
                     PlayNextFootstepLoop();
                     stepTimer = 0f;
@@ -240,7 +230,6 @@ public class Player : MonoBehaviour
         }
         else
         {
-            IsSprinting = false;
             StopFootsteps();
         }
     }
@@ -257,8 +246,7 @@ public class Player : MonoBehaviour
         currentStepIndex = nextIndex;
 
         footstepSource.clip = footstepClips[currentStepIndex];
-        float basePitch = IsSprinting ? Random.Range(1.08f, 1.2f) : Random.Range(0.94f, 1.06f);
-        footstepSource.pitch = basePitch;
+        footstepSource.pitch = Random.Range(0.94f, 1.06f);
         footstepSource.Play();
     }
 
