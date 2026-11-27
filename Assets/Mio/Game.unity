@@ -25,8 +25,8 @@ RenderSettings:
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 0
-  m_SubtractiveShadowColor: {r: 0, g: 0, b: 0, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SubtractiveShadowColor: {r: 0.2735849, g: 0.2735849, b: 0.2735849, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -4801,7 +4801,7 @@ Transform:
   m_GameObject: {fileID: 706509759}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -27.9, y: -0.75994, z: 24.99}
+  m_LocalPosition: {x: -37.75, y: -0.75994, z: 41.78}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12750,7 +12750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99fa8467caabbb14dbacdfba72a58853, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.54
+      value: -37.34
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99fa8467caabbb14dbacdfba72a58853, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12758,7 +12758,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99fa8467caabbb14dbacdfba72a58853, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 19.72
+      value: 42.63
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99fa8467caabbb14dbacdfba72a58853, type: 3}
       propertyPath: m_LocalRotation.w
@@ -12794,7 +12794,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 99fa8467caabbb14dbacdfba72a58853, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13280,7 +13280,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ad1eb61cd0fd6ff42af3b8c0eaad7892, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -39.811
+      value: 40.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ad1eb61cd0fd6ff42af3b8c0eaad7892, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13465,6 +13465,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ad1eb61cd0fd6ff42af3b8c0eaad7892, type: 3}
       propertyPath: m_Name
       value: Mounstruo
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ad1eb61cd0fd6ff42af3b8c0eaad7892, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1090229749794754578, guid: ad1eb61cd0fd6ff42af3b8c0eaad7892, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -13657,7 +13661,7 @@ MonoBehaviour:
   searchSweepDuration: 2.5
   searchSweepAngle: 60
   sweepTurnSpeed: 120
-  attackRange: 1.8
+  attackRange: 3.5
   hitForgivenessMargin: 0.35
   attackDamage: 25
   attackCooldown: 1.4
@@ -14118,7 +14122,7 @@ Transform:
   m_GameObject: {fileID: 1323682634}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.97, y: -0.75994, z: -32}
+  m_LocalPosition: {x: -17.3, y: -0.75994, z: -45.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16276,7 +16280,7 @@ Transform:
   m_GameObject: {fileID: 1953354348}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -24.1, y: -0.75994, z: -29.7}
+  m_LocalPosition: {x: -38.9, y: -0.75994, z: -40.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16307,7 +16311,7 @@ Transform:
   m_GameObject: {fileID: 2055966486}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 33.4, y: -0.75994, z: 20.1}
+  m_LocalPosition: {x: -40.7, y: -0.75994, z: -1.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
