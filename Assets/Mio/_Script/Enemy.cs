@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour
     public string speedParam = "Speed";
     public string searchingParam = "IsSearching";
     public string attackTrigger = "Attack";
+    public string ImDetected = "ImDetected"; //Testeo
 
     [Header("Campo de Visión (FOV)")]
     public float viewRadius = 15f;
@@ -107,6 +108,7 @@ public class Enemy : MonoBehaviour
             ResetSearchState();
             agent.updateRotation = true;
             currentState = State.Chase;
+            animator.SetBool(ImDetected, true); //Testeo
         }
         else if (currentState == State.Chase)
         {
@@ -116,6 +118,7 @@ public class Enemy : MonoBehaviour
             agent.speed = chaseSpeed;
             agent.SetDestination(lastKnownPosition);
             currentState = State.Search;
+            animator.SetBool(ImDetected, false); //Testeo
         }
 
         switch (currentState)
