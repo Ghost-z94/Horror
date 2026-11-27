@@ -14,6 +14,12 @@ public class Enemy : MonoBehaviour
     public Transform player;
     public LayerMask obstacleMask;
     public Transform[] patrolPoints;
+    public Animator animator;
+
+    [Header("Nombres de Parámetros (Animator)")]
+    public string speedParam = "Speed";
+    public string searchingParam = "IsSearching";
+    public string attackTrigger = "Attack";
 
     [Header("Campo de Visión (FOV)")]
     public float viewRadius = 15f;
@@ -33,6 +39,7 @@ public class Enemy : MonoBehaviour
 
     [Header("Ataque")]
     public float attackRange = 1.8f;
+    public float hitForgivenessMargin = 0.35f;
     public int attackDamage = 25;
     public float attackCooldown = 1.2f;
     public AudioSource enemyAudioSource;
@@ -44,7 +51,6 @@ public class Enemy : MonoBehaviour
 
     private int currentWaypointIndex;
     private float waitTimer;
-    private float searchTimer;
     private float sweepElapsed;
     private float searchBaseYaw;
     private bool isSweeping;
@@ -56,6 +62,11 @@ public class Enemy : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         agent.speed = patrolSpeed;
         agent.updateRotation = true;
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
 
         if (enemyAudioSource == null)
         {
@@ -86,6 +97,7 @@ public class Enemy : MonoBehaviour
         if (playerScript != null && playerScript.IsDead)
         {
             agent.isStopped = true;
+            UpdateAnimator();
             return;
         }
 
@@ -122,6 +134,7 @@ public class Enemy : MonoBehaviour
         }
 
         HandleAttack();
+        UpdateAnimator();
     }
 
     private void HandlePatrol()
@@ -162,6 +175,7 @@ public class Enemy : MonoBehaviour
         if (distanceToPlayer <= attackRange)
         {
             agent.isStopped = true;
+            FaceTargetFlat(player.position);
         }
         else
         {
@@ -221,6 +235,23 @@ public class Enemy : MonoBehaviour
         if (distanceToPlayer <= attackRange && Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + attackCooldown;
+
+            if (animator != null && !string.IsNullOrEmpty(attackTrigger))
+            {
+                animator.ResetTrigger(attackTrigger);
+                animator.SetTrigger(attackTrigger);
+            }
+        }
+    }
+
+    // Llamado desde el Animation Event en el frame de impacto del golpe
+    public void OnAttackHit()
+    {
+        if (player == null || playerScript == null || playerScript.IsDead) return;
+
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        if (distanceToPlayer <= attackRange + hitForgivenessMargin)
+        {
             playerScript.TakeDamage(attackDamage);
 
             if (enemyAudioSource != null && attackClip != null)
@@ -230,9 +261,35 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    private void UpdateAnimator()
+    {
+        if (animator == null) return;
+
+        float currentSpeed = (agent != null && !agent.isStopped) ? agent.velocity.magnitude : 0f;
+        if (!string.IsNullOrEmpty(speedParam))
+        {
+            animator.SetFloat(speedParam, currentSpeed);
+        }
+
+        if (!string.IsNullOrEmpty(searchingParam))
+        {
+            animator.SetBool(searchingParam, currentState == State.Search && isSweeping);
+        }
+    }
+
+    private void FaceTargetFlat(Vector3 targetPosition)
+    {
+        Vector3 direction = targetPosition - transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(direction.normalized);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 10f * Time.deltaTime);
+        }
+    }
+
     private void ResetSearchState()
     {
-        searchTimer = 0f;
         sweepElapsed = 0f;
         isSweeping = false;
     }
