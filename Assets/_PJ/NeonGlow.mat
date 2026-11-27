@@ -56,7 +56,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _Neon: {r: 0.43671274, g: 0, b: 1, a: 1}
-    - _emmision: {r: 1, g: 0.29209286, b: 0, a: 1}
+    - _Neon: {r: 0.3018868, g: 0.3018868, b: 0.3018868, a: 1}
+    - _emmision: {r: 1, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

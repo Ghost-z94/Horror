@@ -13,6 +13,16 @@ public class Player : MonoBehaviour
     public Transform cameraTransform;
     public float interactRange = 3f;
 
+    [Header("Estamina")]
+    public float maxStamina = 100f;
+    public float currentStamina;
+    public float staminaDrainRate = 25f;      // Estamina gastada por segundo al correr
+    public float staminaRegenRate = 18f;      // Estamina recuperada por segundo
+    public float staminaRegenDelay = 1.0f;    // Pausa antes de empezar a regenerar tras correr
+    [Range(0.05f, 0.5f)]
+    public float minStaminaToSprintRatio = 0.15f; // Mínimo (15%) tras agotarse para volver a correr
+    public Slider staminaSlider;
+
     [Header("Linterna")]
     public Light flashlight;
     public AudioClip flashlightToggleClip;
@@ -37,6 +47,7 @@ public class Player : MonoBehaviour
     public int currentHealth;
     public Slider healthSlider;
     public AudioClip hurtClip;
+    public AudioClip deathClip;
     public float invulnerabilityDuration = 0.75f;
     public GameObject gameOverUI;
 
@@ -51,6 +62,8 @@ public class Player : MonoBehaviour
     private Coroutine pickupCutCoroutine;
     private bool hasWonGame = false;
     private float lastDamageTime = -999f;
+    private float lastSprintTime = -999f;
+    private bool isExhausted = false;
 
     void Awake()
     {
@@ -90,6 +103,17 @@ public class Player : MonoBehaviour
             healthSlider.interactable = false;
         }
 
+        currentStamina = maxStamina;
+        isExhausted = false;
+
+        if (staminaSlider != null)
+        {
+            staminaSlider.minValue = 0f;
+            staminaSlider.maxValue = maxStamina;
+            staminaSlider.value = currentStamina;
+            staminaSlider.interactable = false;
+        }
+
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(false);
@@ -112,6 +136,7 @@ public class Player : MonoBehaviour
 
         HandleLook();
         HandleMove();
+        HandleStamina();
         HandleFlashlight();
         HandlePickup();
     }
@@ -179,6 +204,12 @@ public class Player : MonoBehaviour
         IsDead = true;
         StopAllPlayerAudio();
 
+        if (deathClip != null)
+        {
+            Vector3 soundPos = cameraTransform != null ? cameraTransform.position : transform.position;
+            AudioSource.PlayClipAtPoint(deathClip, soundPos, 1f);
+        }
+
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);
@@ -208,7 +239,9 @@ public class Player : MonoBehaviour
 
         bool hasInput = Mathf.Abs(moveX) > 0.1f || Mathf.Abs(moveZ) > 0.1f;
         bool wantsSprint = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-        IsSprinting = controller.isGrounded && hasInput && wantsSprint;
+        bool canSprint = !isExhausted && currentStamina > 0.01f;
+
+        IsSprinting = controller.isGrounded && hasInput && wantsSprint && canSprint;
 
         float currentSpeed = IsSprinting ? sprintSpeed : moveSpeed;
 
@@ -242,6 +275,39 @@ public class Player : MonoBehaviour
         {
             IsSprinting = false;
             StopFootsteps();
+        }
+    }
+
+    void HandleStamina()
+    {
+        if (IsSprinting)
+        {
+            currentStamina = Mathf.Max(0f, currentStamina - staminaDrainRate * Time.deltaTime);
+            lastSprintTime = Time.time;
+
+            if (currentStamina <= 0.01f)
+            {
+                currentStamina = 0f;
+                isExhausted = true;
+                IsSprinting = false;
+            }
+        }
+        else
+        {
+            if (isExhausted && currentStamina >= maxStamina * minStaminaToSprintRatio)
+            {
+                isExhausted = false;
+            }
+
+            if (Time.time - lastSprintTime >= staminaRegenDelay && currentStamina < maxStamina)
+            {
+                currentStamina = Mathf.Min(maxStamina, currentStamina + staminaRegenRate * Time.deltaTime);
+            }
+        }
+
+        if (staminaSlider != null)
+        {
+            staminaSlider.value = currentStamina;
         }
     }
 
